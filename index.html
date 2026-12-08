@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEDPOD 2050 — Universal Medical Treatment System | Future EXPO 2050</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Luxury Loading Veil -->
+  <div id="loading-screen">
+    <div class="loading-inner">
+      <div class="loading-kicker">FUTURE EXPO 2050 &middot; PAVILION GENEVA</div>
+      <h1 class="loading-title">MEDPOD 2050</h1>
+      <p class="loading-sub">Universal Medical Treatment System</p>
+      <div class="loading-track">
+        <div id="loading-bar" class="loading-bar"></div>
+      </div>
+      <div id="loading-text" class="loading-text">Preparing White Gallery &amp; 3D Anatomical Assets...</div>
+    </div>
+  </div>
+
+  <!-- 3D Viewport & Projected Labels -->
+  <div id="canvas-container"></div>
+  <div id="labels-layer"></div>
+
+  <!-- Top Luxury HUD -->
+  <header class="hud-top">
+    <div class="brand-badge">
+      <div class="brand-dot"></div>
+      <div>
+        <div class="brand-title">MEDPOD 2050 &middot; RESEARCH PAVILION</div>
+        <div class="brand-sub">Universal Medical Treatment System &middot; Health &amp; Medicine</div>
+      </div>
+    </div>
+
+    <div class="facility-pill">
+      <span class="pill-dot"></span>
+      <span>BIO-CLEANROOM ISO-1 &middot; YEAR 2050</span>
+    </div>
+
+    <div class="controls-hint">
+      <span><span class="kbd">Drag</span> Orbit</span>
+      <span><span class="kbd">Scroll</span> Zoom</span>
+      <span><span class="kbd">W A S D</span> Walk</span>
+      <span><span class="kbd">1–8</span> Zones</span>
+    </div>
+  </header>
+
+  <!-- Reopen Drawer Button -->
+  <button id="reopen-panel-btn" class="reopen-btn">Open Zone Briefing</button>
+
+  <!-- Zone Information Drawer -->
+  <aside id="station-panel" class="station-panel">
+    <div class="panel-header">
+      <div>
+        <div id="panel-tag" class="panel-tag">ZONE 01</div>
+        <h2 id="panel-title" class="panel-title">Loading...</h2>
+      </div>
+      <button id="close-panel-btn" class="icon-btn" title="Minimize panel">&times;</button>
+    </div>
+    <div id="panel-body" class="panel-body"></div>
+  </aside>
+
+  <!-- Floating Status -->
+  <div id="floating-hint" class="floating-hint">
+    Zone 1 of 8 &mdash; Guided Pavilion Tour
+  </div>
+
+  <!-- Bottom Zone Navigation -->
+  <nav class="hud-bottom" aria-label="Exhibition Zones">
+    <button class="nav-btn active" data-zone="0">
+      <span class="step-num">1</span> Zone 1 &middot; The Present
+    </button>
+    <button class="nav-btn" data-zone="1">
+      <span class="step-num">2</span> Zone 2 &middot; Future of Medicine
+    </button>
+    <button class="nav-btn" data-zone="2">
+      <span class="step-num">3</span> Zone 3 &middot; Inside MEDPOD
+    </button>
+    <button class="nav-btn" data-zone="3">
+      <span class="step-num">4</span> Zone 4 &middot; Ethical Debate &amp; Poll
+    </button>
+    <button class="nav-btn" data-zone="4">
+      <span class="step-num">5</span> Zone 5 &middot; 2025–2050 Roadmap
+    </button>
+    <button class="nav-btn" data-zone="5">
+      <span class="step-num">6</span> Zone 6 &middot; Bioprinting &amp; Nano
+    </button>
+    <button class="nav-btn" data-zone="6">
+      <span class="step-num">7</span> Zone 7 &middot; Global Network
+    </button>
+    <button class="nav-btn" data-zone="7">
+      <span class="step-num">8</span> Zone 8 &middot; Patient Simulator
+    </button>
+    <button class="nav-btn" data-zone="free" id="free-roam-btn">
+      <span class="step-num">&#x2726;</span> Gallery Overview
+    </button>
+  </nav>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
