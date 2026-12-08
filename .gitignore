@@ -1,0 +1,4 @@
+*.exe
+*.rar
+.DS_Store
+node_modules/
