@@ -17,7 +17,7 @@
   }
   </script>
 </head>
-<body>
+<body class="mood-golden">
   <!-- Luxury Loading Veil -->
   <div id="loading-screen">
     <div class="loading-inner">
@@ -27,7 +27,7 @@
       <div class="loading-track">
         <div id="loading-bar" class="loading-bar"></div>
       </div>
-      <div id="loading-text" class="loading-text">Preparing White Gallery &amp; 3D Anatomical Assets...</div>
+      <div id="loading-text" class="loading-text">Preparing Pavilion Geneva &amp; 3D Anatomical Assets...</div>
     </div>
   </div>
 
@@ -35,25 +35,42 @@
   <div id="canvas-container"></div>
   <div id="labels-layer"></div>
 
+  <!-- FPS Mode Reticle & Hint -->
+  <div id="fps-crosshair" class="fps-crosshair" aria-hidden="true"></div>
+  <div id="fps-hint" class="fps-hint">
+    FPS Walk Mode &middot; <strong>Click viewport</strong> or drag to look &middot; <strong>WASD</strong> Move &middot; <strong>Shift</strong> Sprint &middot; <strong>F / Esc</strong> Exit
+  </div>
+
   <!-- Top Luxury HUD -->
   <header class="hud-top">
     <div class="brand-badge">
       <div class="brand-dot"></div>
       <div>
         <div class="brand-title">MEDPOD 2050 &middot; RESEARCH PAVILION</div>
-        <div class="brand-sub">Universal Medical Treatment System &middot; Health &amp; Medicine</div>
+        <div class="brand-sub">Universal Medical Treatment System &middot; Geneva 2050</div>
       </div>
     </div>
 
-    <div class="facility-pill">
-      <span class="pill-dot"></span>
-      <span>BIO-CLEANROOM ISO-1 &middot; YEAR 2050</span>
+    <div class="hud-center-cluster">
+      <div class="mood-switcher" role="group" aria-label="Time of Day">
+        <button class="mood-btn active" data-mood="golden" title="Golden Hour Sunset">Golden Hour</button>
+        <button class="mood-btn" data-mood="day" title="Crisp Swiss Daylight">Daylight</button>
+        <button class="mood-btn" data-mood="night" title="Cyber-Luxury Night">Night</button>
+      </div>
+
+      <div class="hud-toggles">
+        <button id="btn-walk-mode" class="hud-pill-btn" title="Toggle First-Person Walk Mode (F)">
+          <span class="pill-dot"></span> Walk [F]
+        </button>
+        <button id="btn-quality" class="hud-pill-btn active" title="Toggle Ultra Reflections &amp; Bloom">Ultra</button>
+        <button id="btn-audio" class="hud-pill-btn" title="Toggle Cleanroom Ambient Audio">Sound: Off</button>
+      </div>
     </div>
 
     <div class="controls-hint">
       <span><span class="kbd">Drag</span> Orbit</span>
-      <span><span class="kbd">Scroll</span> Zoom</span>
       <span><span class="kbd">W A S D</span> Walk</span>
+      <span><span class="kbd">F</span> FPS</span>
       <span><span class="kbd">1–8</span> Zones</span>
     </div>
   </header>
@@ -72,6 +89,12 @@
     </div>
     <div id="panel-body" class="panel-body"></div>
   </aside>
+
+  <!-- GTA-Style Pavilion Radar Minimap -->
+  <div id="radar-wrap" class="radar-wrap" title="Click any numbered zone blip to teleport">
+    <canvas id="pavilion-radar" width="132" height="132"></canvas>
+    <div class="radar-label">PAVILION RADAR</div>
+  </div>
 
   <!-- Floating Status -->
   <div id="floating-hint" class="floating-hint">
